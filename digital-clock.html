@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .clock {
+            font-size: 48px;
+            margin: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="clocks">
+        <div class="clock" id="utc">UTC: --:--:--</div>
+        <div class="clock" id="est">EST: --:--:--</div>
+        <div class="clock" id="pst">PST: --:--:--</div>
+        <div class="clock" id="cet">CET: --:--:--</div>
+    </div>
+    <script>
+        function updateClocks() {
+            const now = new Date();
+            document.getElementById('utc').textContent = 'UTC: ' + now.toUTCString().slice(-12, -7) + ':' + now.getUTCMinutes() + ':' + now.getUTCSeconds();
+            document.getElementById('est').textContent = 'EST: ' + new Date(now.toLocaleString('en-US', {timeZone: 'America/New_York'})).toLocaleTimeString();
+            document.getElementById('pst').textContent = 'PST: ' + new Date(now.toLocaleString('en-US', {timeZone: 'America/Los_Angeles'})).toLocaleTimeString();
+            document.getElementById('cet').textContent = 'CET: ' + new Date(now.toLocaleString('en-US', {timeZone: 'Europe/Berlin'})).toLocaleTimeString();
+        }
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+</body>
+</html>
